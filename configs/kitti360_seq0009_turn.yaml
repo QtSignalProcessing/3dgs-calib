@@ -1,0 +1,51 @@
+# KITTI-360 sequence 0009, frames 2854-2932 (sharp turn)
+# Paper Table I sequence 2 — reproduced result: ~0.54°/13.4cm (5 seeds avg)
+data:
+  data_root: "./data/kitti360"   # path to KITTI-360 root (see download_kitti360.sh)
+  sequence: "2013_05_28_drive_0009_sync"
+  cameras: [0]
+  n_frames: 40
+  frame_start: 2854
+  frame_stride: 2
+  image_crop_top: 0.5
+  max_lidar_range: 50.0
+  fisheye_fov_deg: 140.0
+  fisheye_out_size: 700
+
+training:
+  total_steps: 3000
+  warmup_steps: 300
+  voxel_schedule:
+    - [0.10, 2000]
+    - [0.05,  500]
+    - [0.02,  500]
+  lr_rotation:     1.0e-4
+  lr_translation:  5.0e-3
+  lr_temporal:     0.0
+  lr_network:      1.0e-3
+  lr_decay_factor: 0.1
+  lambda_ssim:     0.2
+  lambda_scale:    0.001
+  lambda_depth:    0.0
+  lambda_affine:   0.0
+  lambda_epipolar: 0.0
+  lambda_rigid:    0.0
+  max_visible:     800000
+  device: "cuda"
+  log_every:   100
+  save_every:  3000
+  perturb_rot_deg:  1.0
+  perturb_trans_m:  0.05
+
+model:
+  n_levels:             16
+  n_features_per_level: 2
+  log2_hashmap_size:    21
+  base_resolution:      16
+  max_resolution:       2048
+  hidden_dim:           64
+  n_hidden_layers:      2
+  sh_degree:            0
+  sh_degree_interval:   1000
+
+output_dir: "./output/kitti360_seq0009_turn"

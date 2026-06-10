@@ -1,0 +1,11 @@
+torch>=2.0.0
+torchvision
+gsplat>=1.0.0
+open3d>=0.17.0
+pytorch-msssim>=0.2.1
+numpy
+scipy
+opencv-python
+pyyaml
+tqdm
+imageio
