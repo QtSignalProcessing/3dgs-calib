@@ -12,6 +12,14 @@ translation error), consistent with the paper's reported 0.45° / 9.6 cm.
 No official implementation was available; this repo was built from scratch 
 based on the paper alone.
 
+### LiDAR projection comparison
+
+LiDAR points projected onto camera image (color = depth: red=near, blue=far).
+Left: perturbed calibration (+3°/15 cm) — points misaligned with scene geometry.
+Right: optimized calibration (0.281°/4.2 cm residual) — points snap onto road and vehicles.
+
+![LiDAR projection comparison](assets/lidar_projection_straight.jpg)
+
 ## Method Overview
 
 ### Problem Definition
